@@ -24,52 +24,52 @@
 		$form_shortcode = $contact_section['form_shortcode'];
 	if($contact_section):
 ?>
-<section class="relative bg-[#EDEDE4] py-12 overflow-hidden">
+<section id="contact-us-section" class="relative bg-[#EDEDE4] py-8 sm:py-12 overflow-x-hidden">
     <img src="<?php echo get_template_directory_uri(); ?>/assets/images/sideDog.png"
         alt="Side Dog"
         class="absolute left-0 top-1/2 -translate-y-1/2 
-              w-[340px] h-[700px] opacity-24 mt-8 z-0 pointer-events-none select-none">
+              w-[200px] h-[420px] sm:w-[280px] sm:h-[560px] md:w-[340px] md:h-[700px] opacity-24 mt-8 z-0 pointer-events-none select-none max-w-[45vw] object-contain">
 
-    <div class="max-w-[1100px] mx-auto px-6 relative z-10">
-
-
-        <div class="grid md:grid-cols-2 gap-12 items-start">
+    <div class="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10">
 
 
-            <div class="lg:w-[600px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[0.95fr_1.05fr] gap-8 md:gap-10 lg:gap-12 items-start">
+
+
+            <div class="min-w-0 w-full lg:max-w-[600px]">
 
 
                 <div class="flex items-center gap-3 mb-4">
-                    <span class="w-[2px] h-[35px] bg-[#95AEBA]"></span>
-                    <p class="uppercase tracking-widest text-sm font-assistant font-light">
+                    <span class="w-[2px] h-[35px] bg-[#95AEBA] shrink-0"></span>
+                    <p class="uppercase tracking-widest text-xs sm:text-sm font-assistant font-light">
                         <?php echo $caption; ?>
                     </p>
                 </div>
 
-                <h2 class="text-2xl md:text-3xl mb-6 leading-snug font-amiri">
+                <h2 class="text-xl sm:text-2xl md:text-3xl mb-4 sm:mb-6 leading-snug font-amiri">
                     <?php echo $heading; ?>
                 </h2>
 
-                <div class="space-y-5">
-                    <div class="flex items-start gap-4">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/location.png" alt="location" class="w-[14px] h-[18px] mt-1">
-                        <p class="font-assistant font-light leading-relaxed">
+                <div class="space-y-4 sm:space-y-5 text-sm sm:text-base">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/location.png" alt="location" class="w-[14px] h-[18px] mt-1 shrink-0">
+                        <p class="font-assistant font-light leading-relaxed break-words">
                             <?php echo $address; ?>
                         </p>
                     </div>
 
 
-                    <div class="flex items-center gap-4">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/message.png" alt="email" class="w-6 h-6">
-                        <p class="font-assistant font-light leading-relaxed">
+                    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/message.png" alt="email" class="w-6 h-6 shrink-0">
+                        <p class="font-assistant font-light leading-relaxed break-all sm:break-words min-w-0">
                             <?php echo $email; ?>
                         </p>
                     </div>
 
 
-                    <div class="flex items-center gap-4">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ringing.png" alt="phone" class="w-6 h-6">
-                        <p class="font-assistant font-light leading-relaxed">
+                    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ringing.png" alt="phone" class="w-6 h-6 shrink-0">
+                        <p class="font-assistant font-light leading-relaxed break-words min-w-0">
                             <?php echo $phone; ?>
                         </p>
                     </div>
@@ -78,12 +78,60 @@
 
             </div>
 
-            <div class="bg-white p-8 rounded-md shadow-md w-full  lg:w-[700px] max-w-[700px]">
+            <div class="contact-form-card min-w-0 w-full max-w-full bg-white p-4 sm:p-6 md:p-8 rounded-md shadow-md">
 
 
-                <h2 class="text-3xl font-amiri mb-6">
+                <h2 class="text-2xl sm:text-3xl font-amiri mb-4 sm:mb-6">
                     Get In Touch
                 </h2>
+
+                <style>
+                #contact-us-section .contact-form-card .wpcf7-form input[type="text"],
+                #contact-us-section .contact-form-card .wpcf7-form input[type="email"],
+                #contact-us-section .contact-form-card .wpcf7-form input[type="tel"],
+                #contact-us-section .contact-form-card .wpcf7-form input[type="url"],
+                #contact-us-section .contact-form-card .wpcf7-form input[type="number"],
+                #contact-us-section .contact-form-card .wpcf7-form textarea,
+                #contact-us-section .contact-form-card .wpcf7-form select {
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                }
+                #contact-us-section .contact-form-card .wpcf7-form textarea {
+                    min-height: 120px;
+                    resize: vertical;
+                }
+                #contact-us-section .contact-form-card input.wpcf7-submit,
+                #contact-us-section .contact-form-card .wpcf7-form input[type="submit"],
+                #contact-us-section .contact-form-card form input[type="submit"],
+                #contact-us-section .contact-form-card form button[type="submit"] {
+                    background-color: #677880 !important;
+                    color: #fff !important;
+                    padding: 0.5rem 1.25rem;
+                    border-radius: 0.125rem;
+                    border: none !important;
+                    cursor: pointer;
+                    transition: opacity 0.2s;
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                }
+                @media (min-width: 480px) {
+                    #contact-us-section .contact-form-card input.wpcf7-submit,
+                    #contact-us-section .contact-form-card .wpcf7-form input[type="submit"],
+                    #contact-us-section .contact-form-card form input[type="submit"],
+                    #contact-us-section .contact-form-card form button[type="submit"] {
+                        width: auto;
+                        min-width: 140px;
+                    }
+                }
+                #contact-us-section .contact-form-card input.wpcf7-submit:hover,
+                #contact-us-section .contact-form-card .wpcf7-form input[type="submit"]:hover,
+                #contact-us-section .contact-form-card form input[type="submit"]:hover,
+                #contact-us-section .contact-form-card form button[type="submit"]:hover {
+                    opacity: 0.9;
+                }
+                </style>
 
                 <?php echo do_shortcode($form_shortcode); ?>
 

@@ -47,12 +47,11 @@ get_header();
 <?php endif; ?>
 
 <!-- about  section -->
-<section class="relative bg-[#EDEDE4] py-12 overflow-hidden">
+<section class="relative bg-[#EDEDE4] py-14 sm:py-16 lg:py-20 overflow-hidden">
     <img src="<?php echo get_template_directory_uri(); ?>/assets/images/sideDog.png"
         alt="Side Dog"
-        class="absolute left-0 top-1/2 -translate-y-1/2 
-              w-[300px] h-[650px] sm:w-[360px] sm:h-[700px] md:w-[420px] md:h-[800px] opacity-24 mt-8 z-0 pointer-events-none select-none">
-    <div class="max-w-[1100px] mx-auto px-6 relative z-10">
+        class="absolute left-0 top-1/2 -translate-y-1/2 hidden lg:block w-[340px] h-[680px] xl:w-[420px] xl:h-[800px] opacity-20 mt-8 z-0 pointer-events-none select-none">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <?php
             if( have_rows('about_us_section') ):
                 while( have_rows('about_us_section') ) : the_row();
@@ -70,57 +69,61 @@ get_header();
             if($image_alignment == 'right'):            
         ?>    
 
-        <div class="grid sm:grid-cols-2 gap-8 sm:gap-12 items-start">
-            <div class="lg:w-[600px]">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="w-[3px] h-[32px] bg-[#95AEBA]"></span>
-                    <p class="uppercase tracking-widest  font-assistant font-light">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
+            <div class="max-w-[620px] mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="flex items-center justify-center lg:justify-start gap-3 mb-4 sm:mb-5">
+                    <span class="w-[3px] h-[28px] sm:h-[32px] bg-[#95AEBA]"></span>
+                    <p class="uppercase tracking-[0.18em] text-[12px] sm:text-[13px] font-assistant font-light">
                         <?php echo $caption; ?>
                     </p>
                 </div>
 
-                <h2 class="text-2xl md:text-3xl  mb-4 leading-snug font-amiri">
+                <h2 class="text-[30px] sm:text-[34px] lg:text-[40px] mb-4 sm:mb-5 leading-[1.2] font-amiri">
                     <?php echo $heading; ?>
                 </h2>
 
-               <?php echo $content; ?>
+               <div class="font-assistant text-[15px] sm:text-[16px] leading-7 text-[#2C2C2C]">
+                    <?php echo $content; ?>
+               </div>
             </div>
             <?php if($image): ?>    
-            <div class="flex justify-center sm:justify-end">
+            <div class="flex justify-center lg:justify-end">
                 <img src="<?php echo $img_url; ?>"
                     alt="<?php echo $img_alt; ?>"
-                    class="w-[230px] h-[330px] sm:w-[260px] sm:h-[370px] md:w-[300px] md:h-[410px] rounded-md shadow-md object-cover">
+                    class="w-full max-w-[220px] sm:max-w-[280px] md:max-w-[320px] lg:max-w-[340px] aspect-[3/4] rounded-md shadow-md object-cover">
             </div>
             <?php endif; ?>
         </div>
         <?php else: ?>        
 
-        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
 
             <!-- Left Image -->
            <?php if($image): ?>  
-            <div class="md:w-1/3 flex justify-center">
+            <div class="lg:col-span-4 flex justify-center lg:justify-start order-2 lg:order-1">
                 <img src="<?php echo $img_url; ?>"
                     alt="<?php echo $img_alt; ?>"
-                    class="w-[230px] h-[320px] sm:w-[280px] sm:h-[380px] md:w-[300px] md:h-[410px] rounded-md shadow-md object-cover">
+                    class="w-full max-w-[230px] sm:max-w-[290px] md:max-w-[320px] aspect-[3/4] rounded-md shadow-md object-cover">
             </div>
              <?php endif; ?>
             <!-- Right Content -->
-            <div class="md:w-2/3">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="w-[4px] h-[32px] bg-[#95AEBA]"></span>
-                    <p class="uppercase tracking-widest font-assistant font-light">
+            <div class="lg:col-span-8 order-1 lg:order-2 max-w-[680px] mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="flex items-center justify-center lg:justify-start gap-3 mb-4 sm:mb-5">
+                    <span class="w-[3px] h-[28px] sm:h-[32px] bg-[#95AEBA]"></span>
+                    <p class="uppercase tracking-[0.18em] text-[12px] sm:text-[13px] font-assistant font-light">
                        <?php echo $caption; ?>
                     </p>
                 </div>
 
-                <h3 class="text-2xl md:text-3xl font-amiri mb-4">
+                <h3 class="text-[30px] sm:text-[34px] lg:text-[40px] leading-[1.2] font-amiri mb-4 sm:mb-5">
                     <?php echo $heading; ?>
                 </h3>
 
-                <?php echo $content; ?>
+                <div class="font-assistant text-[15px] sm:text-[16px] leading-7 text-[#2C2C2C]">
+                    <?php echo $content; ?>
+                </div>
                 <?php if($cta): ?>
-                <a href="<?php echo $cta_link; ?>" class="bg-[#677880] text-white px-6 py-2 rounded-sm hover:opacity-90 transition font-amiri">
+                <a href="<?php echo $cta_link; ?>" class="inline-flex items-center justify-center mt-6 bg-[#677880] text-white px-6 sm:px-7 py-2.5 rounded-sm hover:opacity-90 transition font-amiri text-[15px] mx-auto lg:mx-0">
                     <?php echo $cta_text; ?>
                 </a>     
                 <?php endif; ?>
@@ -137,49 +140,50 @@ get_header();
 <!-- Our services section -->
  <?php 
     $service_section = get_field('service_section');
-        $quotes = $service_section['quotes'];
-        $author_name = $service_section['author_name'];
-        $caption = $service_section['caption'];
-        $heading = $service_section['heading'];
-        $content = $service_section['content'];
-        $quote_2 = $service_section['quote_2'];
-        $author_name_2 = $service_section['author_name_2'];
+        $quotes = $service_section['quotes'] ?? '';
+        $author_name = $service_section['author_name'] ?? '';
+        $caption = $service_section['caption'] ?? '';
+        $heading = $service_section['heading'] ?? '';
+        $content = $service_section['content'] ?? '';
+        $quote_2 = $service_section['quote_2'] ?? '';
+        $author_name_2 = $service_section['author_name_2'] ?? '';
     if($service_section):    
  ?>
-<section class="bg-[#EDEDE4] w-full text-center relative">
-    <div class="w-full h-[160px] bg-center bg-cover flex items-center justify-center"
+<section class="bg-[#EDEDE4] w-full text-center relative pb-12 sm:pb-16">
+    <div class="w-full min-h-[140px] sm:min-h-[160px] bg-center bg-cover flex items-center justify-center px-4"
         style="background-image: url('<?php echo get_template_directory_uri(); ?>/assets/images/Framebg.png');">
 
-        <div class="text-white font-assistant">
-            <p class="text-[18px]">
+        <div class="text-white font-assistant max-w-3xl">
+            <p class="text-[15px] sm:text-[18px] leading-relaxed">
                 “<?php echo $quotes; ?>”
             </p>
-            <span class="text-[16px] font-600">- <?php echo $author_name; ?></span>
+            <span class="text-[14px] sm:text-[16px] font-600">- <?php echo $author_name; ?></span>
         </div>
     </div>
 
-    <div class="mt-[30px] flex items-center justify-center gap-3 ">
+    <div class="mt-8 sm:mt-10 flex items-center justify-center gap-3 px-4">
         <span class="w-[3px] h-[24px] bg-[#95AEBA]"></span>
-        <p class="uppercase tracking-widest text-[18px] font-assistant ">
+        <p class="uppercase tracking-[0.18em] text-[12px] sm:text-[14px] font-assistant ">
             <?php echo $caption; ?>
         </p>
     </div>
 
-    <div class="mt-4">
-        <h2 class="text-3xl font-medium font-amiri">
+    <div class="mt-3 sm:mt-4 px-4">
+        <h2 class="text-[30px] sm:text-[36px] lg:text-[42px] font-medium font-amiri leading-[1.2]">
             <?php echo $heading; ?>
         </h2>
     </div>
 
 
-    <div class="max-w-[900px] mx-auto mt-6 space-y-5 text-[16px] leading-relaxed  font-assistant font-light px-6">
+    <div class="max-w-[900px] mx-auto mt-5 sm:mt-6 space-y-5 text-[15px] sm:text-[16px] leading-7 font-assistant font-light px-4 sm:px-6 text-center lg:text-center">
         <?php echo $content; ?>
     </div>
 
-    <div class="relative flex justify-center items-center mt-16">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Rectangle4.png" class="w-full h-full object-cover" alt="">
+    <div class="relative flex justify-center items-center mt-16 min-h-[640px] sm:min-h-[720px] lg:min-h-[620px]">
+        <div class="relative w-full">
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Rectangle4.png" class="w-full h-[640px] sm:h-[720px] lg:h-[620px] object-cover" alt="">
 
-        <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex shadow-md">
+        <div class="absolute top-3 sm:top-4 lg:-top-6 left-1/2 -translate-x-1/2 flex shadow-md z-10">
             <button class="bg-[#6F858F] text-white px-8 py-2 text-sm">
                 Day Care
             </button>
@@ -187,19 +191,21 @@ get_header();
                 Boarding
             </button>
         </div>
-        <div class="absolute 
-            lg:w-[600px] 
-            lg:h-[400px] 
-            h-[480px]
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+            w-[92%]
+            sm:w-[86%]
+            md:w-[78%]
+            lg:w-[600px]
             bg-white/70 
             backdrop-blur-[10px] 
             border border-white/40
             shadow-2xl
-            mt-[20px]
-            lg:mt-[1px]
-            md:mt-[20px]
-            sm:mt-[20px]
-            px-10 py-8">
+            max-h-[72%]
+            lg:max-h-none
+            overflow-y-auto
+            lg:overflow-visible
+            px-5 sm:px-8 lg:px-10
+            py-6 sm:py-7 lg:py-8">
 
             <div class="flex justify-between items-start border-b border-gray-500 pb-4">
 
@@ -212,7 +218,7 @@ get_header();
                     <p class="italic text-[15px] font-bold mt-1">$30 / Day</p>
                 </div>
 
-                <div class="text-[18px] text-right leading-6 font-Amiri">
+                <div class="text-[15px] sm:text-[18px] text-right leading-6 font-Amiri">
                     <p>Drop-off Time: 7–9 AM</p>
                     <p>Pickup Time: 5–7 PM</p>
                 </div>
@@ -220,7 +226,7 @@ get_header();
             </div>
 
 
-            <div class="mt-6 text-[14px] text-gray-800 font-assistant text-left leading-relaxed">
+            <div class="mt-5 sm:mt-6 text-[14px] text-gray-800 font-assistant text-left leading-relaxed">
                 <p class="m-0">
                     Choosing the right daycare facility for your dog is an important decision,
                     and at Woof Creek Dogs, you can trust us to provide exceptional comfort and care.
@@ -233,7 +239,7 @@ get_header();
                     rest, and enrichment.
                 </p>
 
-                <button class="mt-10 
+                <button class="mt-8 sm:mt-10
                  w-[160px] 
                  h-[48px] 
                  bg-white 
@@ -245,6 +251,7 @@ get_header();
                     Book Now
                 </button>
             </div>
+        </div>
         </div>
     </div>
     <div class="w-full h-[120px] bg-center bg-cover flex items-center justify-center"
@@ -264,8 +271,8 @@ get_header();
 <!-- gallery Section -->
 <?php 
     $gallery_section = get_field('gallery_section');
-        $caption = $gallery_section['caption'];
-        $heading = $gallery_section['heading'];
+        $caption = $gallery_section['caption'] ?? '';
+        $heading = $gallery_section['heading'] ?? '';
     if($gallery_section):    
  ?>
 <section class="bg-[#EDEDE4] py-12">
